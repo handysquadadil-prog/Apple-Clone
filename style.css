@@ -1,0 +1,919 @@
+/* ================================
+   BASE
+   ================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ececec;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    /* FIX: ensure body never clips scroll */
+    overflow-x: hidden;
+}
+
+/* ================================
+   NAVBAR
+   ================================ */
+nav {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(255,255,255,0.85);
+
+    backdrop-filter: blur(10px);
+
+    padding: 14px 100px;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+}
+
+.logo {
+
+    font-size: 22px;
+
+    font-weight: 600;
+}
+
+ul {
+
+    display: flex;
+
+    gap: 40px;
+
+    list-style: none;
+
+    font-size: 14px;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+/* ================================
+   NAV ITEMS
+   ================================ */
+
+.navItem {
+
+    position: relative;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    color: #1d1d1f;
+}
+
+.navItem:hover {
+
+    color: #0071e3;
+}
+
+.navHeader {
+
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 18px;
+}
+
+.navToggle {
+
+    display: none;
+    border: none;
+    background: transparent;
+    color: #1d1d1f;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.navLabel {
+
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+}
+
+nav.navOpen ul {
+
+    display: flex;
+}
+
+/* ================================
+   MEGA MENU
+   ================================ */
+
+.megaMenu {
+
+    position: fixed;
+
+    top: 58px;
+
+    left: 0;
+
+    width: 100%;
+
+    min-height: 300px;
+
+    background: rgba(245,245,247,0.95);
+
+    backdrop-filter: blur(20px);
+
+    display: none;
+
+    align-items: flex-start;
+
+    padding: 50px 220px;
+
+    gap: 120px;
+
+    box-sizing: border-box;
+
+    z-index: 9999;
+
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.menuColumn {
+
+    min-width: 220px;
+}
+
+.menuColumn h4 {
+
+    font-size: 14px;
+
+    color: #6e6e73;
+
+    margin-bottom: 25px;
+}
+
+.menuColumn p {
+
+    font-size: 24px;
+
+    font-weight: 400;
+
+    margin: 14px 0;
+
+    color: #1d1d1f;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.menuColumn p:hover {
+
+    color: #0071e3;
+}
+
+/* ================================
+   BLUR BACKGROUND
+   ================================ */
+
+.blurBackground {
+
+    position: relative;
+}
+
+.blurBackground::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(255,255,255,0.25);
+
+    backdrop-filter: blur(6px);
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+/* ================================
+   HERO
+   ================================ */
+.hero {
+    position: relative;
+    height: 90vh;
+    background-image: url("source/Apple Hero.jpg");
+    background-size: 1700px;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    text-align: center;
+    padding-top: 60px;
+}
+
+.hero h1 {
+    position: relative;
+    z-index: 10;
+    font-size: 70px;
+    font-weight: 550;
+    letter-spacing: -3px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    position: relative;
+    z-index: 10;
+    font-size: 30px;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.shopBtn {
+    position: relative;
+    z-index: 10;
+    padding: 14px 34px;
+    border: none;
+    border-radius: 40px;
+    background: #0071e3;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.shopBtn:hover {
+    transform: scale(1.05);
+    background: #0066cc;
+}
+
+/* ================================
+   IPHONE SECTION
+   ================================ */
+.iphoneSection {
+    height: 110vh;
+    background-color: #f5f5f7;
+    background-image: url("Iphone.jpg");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 4000px;
+    text-align: center;
+    padding-top: 60px;
+}
+
+.iphoneSection h1 {
+    font-size: 80px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: -4px;
+}
+
+.iphoneSection p {
+    font-size: 35px;
+    color: #1d1d1f;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.iphoneButtons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* ================================
+   WATCH SECTION
+   ================================ */
+.watchSection {
+    height: 100vh;
+    background-color: #f5f5f7;
+    background-image: url("Watch.jpg");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 3000px;
+    text-align: center;
+    padding-top: 50px;
+    margin-top: 12px;
+}
+
+.watchTitle {
+    font-size: 58px;
+    font-weight: 600;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+}
+
+.watchTitle span {
+    font-weight: 400;
+}
+
+.watchText {
+    font-size: 32px;
+    color: #1d1d1f;
+    margin-bottom: 25px;
+}
+
+.watchButtons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+/* ================================
+   SHARED BUTTONS
+   ================================ */
+.learnBtn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 40px;
+    background: #0071e3;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.learnBtn:hover {
+    background: #0066cc;
+}
+
+.buyBtn {
+    padding: 14px 32px;
+    border-radius: 40px;
+    border: 2px solid #0071e3;
+    background: transparent;
+    color: #0071e3;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.buyBtn:hover {
+    background: #0071e3;
+    color: white;
+}
+
+/* ================================
+   CARD GRID
+   ================================ */
+.cardGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 12px;
+    background: white;
+}
+
+.smallCard {
+    height: 620px;
+    background-color: #f5f5f7;
+    text-align: center;
+    padding-top: 55px;
+    overflow: hidden;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: cover;
+    transition: transform 0.4s;
+    border-radius: 8px;
+}
+
+.smallCard:hover {
+    transform: scale(1.01);
+}
+
+.smallCard h2 {
+    font-size: 38px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.smallCard p {
+    font-size: 20px;
+    color: #1d1d1f;
+    line-height: 1.3;
+    margin: 0 auto 18px;
+    max-width: 520px;
+}
+
+.cardButtons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.blueBtn {
+    padding: 12px 26px;
+    border: none;
+    border-radius: 30px;
+    background: #0071e3;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.blueBtn:hover {
+    background: #0066cc;
+}
+
+.outlineBtn {
+    padding: 12px 26px;
+    border-radius: 30px;
+    border: 1px solid #0071e3;
+    background: transparent;
+    color: #0071e3;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.outlineBtn:hover {
+    background: #0071e3;
+    color: white;
+}
+
+/* Card backgrounds */
+.watchCard    { background-image: url("Watchc.jpg"); }
+.macCard      { background-image: url("neoc.jpg"); }
+.businessCard { background-image: url("businessc.jpg"); }
+.ipadCard     { background-image: url("airc.jpg"); }
+.tradeCard    { background-image: url("trade c.jpg"); }
+.cardApple    { background-image: url("cardc.jpg"); }
+
+/* ================================
+   ENTERTAINMENT SECTION
+   ================================ */
+.entertainmentSection {
+    padding: 50px 0 40px;
+    background: #f5f5f7;
+    /* FIX: overflow hidden only on x, never on y — otherwise it clips page scroll */
+    overflow-x: hidden;
+}
+
+.entertainmentSection h1 {
+    text-align: center;
+    font-size: 56px;
+    font-weight: 600;
+    letter-spacing: -2px;
+    margin: 0 0 30px;
+    color: #1d1d1f;
+}
+
+/* BIG SWIPER */
+.bigSwiper {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.bigSwiper .swiper-slide {
+    width: 70%;
+    border-radius: 20px;
+    overflow: hidden;
+    opacity: 0.4;
+    transform: scale(0.95);
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+.bigSwiper .swiper-slide-active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.bigSlideInner {
+    position: relative;
+    width: 100%;
+}
+
+.bigSlideInner img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px;
+}
+
+.slideCaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+    border-radius: 0 0 20px 20px;
+}
+
+.slideCaptionBtn {
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: none;
+    background: rgba(255,255,255,0.9);
+    color: #1d1d1f;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.slideCaptionBtn:hover { background: white; }
+
+.slideCaption span {
+    color: white;
+    font-size: 15px;
+}
+
+/* SMALL SWIPER */
+.smallSwiper {
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.smallSwiper .swiper-slide {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    background: #1c1c1e;
+    height: 200px;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.smallSwiper .swiper-slide-thumb-active {
+    opacity: 1;
+    outline: 2px solid #0071e3;
+}
+
+.smallSwiper .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.thumbLabel {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 14px;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+
+.thumbService {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.thumbLabel p {
+    font-size: 12px;
+    color: white;
+    margin: 0 0 6px;
+    line-height: 1.3;
+    font-weight: 500;
+}
+
+.thumbBtn {
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: none;
+    background: rgba(255,255,255,0.85);
+    color: #1d1d1f;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.thumbBtn:hover { background: white; }
+
+.entPagination {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.entPagination .swiper-pagination-bullet {
+    background: #1d1d1f;
+    opacity: 0.3;
+    width: 7px;
+    height: 7px;
+}
+
+.entPagination .swiper-pagination-bullet-active {
+    opacity: 1;
+    background: #1d1d1f;
+}
+
+/* ================================
+   RESPONSIVE — TABLET (max 1024px)
+   ================================ */
+@media (max-width: 1024px) {
+    nav {
+        padding: 14px 40px;
+    }
+
+    ul {
+        gap: 24px;
+    }
+
+    .hero {
+        background-size: 1100px;
+    }
+
+    .hero h1 {
+        font-size: 50px;
+        letter-spacing: -2px;
+    }
+
+    .hero p {
+        font-size: 22px;
+    }
+
+    .iphoneSection {
+        background-size: 2400px;
+    }
+
+    .iphoneSection h1 {
+        font-size: 58px;
+    }
+
+    .iphoneSection p {
+        font-size: 26px;
+    }
+
+    .watchSection {
+        background-size: 2000px;
+    }
+
+    .watchTitle {
+        font-size: 44px;
+    }
+
+    .watchText {
+        font-size: 24px;
+    }
+
+    .smallCard {
+        height: 500px;
+    }
+
+    .smallCard h2 {
+        font-size: 30px;
+    }
+
+    .smallCard p {
+        font-size: 17px;
+        max-width: 90%;
+    }
+
+    .megaMenu {
+        padding: 40px 80px;
+        gap: 60px;
+    }
+
+    .menuColumn p {
+        font-size: 28px;
+    }
+
+    .bigSlideInner img {
+        height: 340px;
+    }
+}
+
+/* ================================
+   RESPONSIVE — MOBILE (max 768px)
+   ================================ */
+@media (max-width: 768px) {
+    nav {
+        padding: 12px 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .navToggle {
+        display: block;
+    }
+
+    ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        background: rgba(255,255,255,0.98);
+        position: absolute;
+        top: 64px;
+        left: 0;
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+        box-shadow: 0 14px 35px rgba(0,0,0,0.08);
+        z-index: 1000;
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+
+    nav.navOpen ul {
+        display: flex;
+    }
+
+    .navItem {
+        width: 100%;
+        padding: 16px 20px;
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .navItem:last-child {
+        border-bottom: none;
+    }
+
+    .navLabel {
+        width: 100%;
+        font-size: 16px;
+        display: block;
+        padding: 0;
+    }
+
+    .megaMenu {
+        position: static;
+        width: 100%;
+        min-height: auto;
+        background: #fff;
+        backdrop-filter: none;
+        padding: 18px 20px 24px;
+        gap: 18px;
+        border-top: 1px solid rgba(0,0,0,0.08);
+        box-shadow: none;
+        display: none;
+    }
+
+    .megaMenu.active,
+    .megaMenu[style*="display: flex"] {
+        display: flex;
+    }
+
+    .menuColumn {
+        min-width: auto;
+        width: 100%;
+    }
+
+    .menuColumn h4 {
+        margin-bottom: 16px;
+    }
+
+    .menuColumn p {
+        font-size: 18px;
+    }
+
+    .menuColumn p:hover {
+        color: #0071e3;
+    }
+
+    /* HERO */
+    .hero {
+        height: auto;
+        min-height: 80vw;
+        background-size: 100vw;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .shopBtn {
+        font-size: 16px;
+        padding: 12px 28px;
+    }
+
+    /* IPHONE */
+    .iphoneSection {
+        height: auto;
+        min-height: 90vw;
+        background-size: 200vw;
+        padding: 40px 20px 60px;
+    }
+
+    .iphoneSection h1 {
+        font-size: 42px;
+        letter-spacing: -2px;
+    }
+
+    .iphoneSection p {
+        font-size: 19px;
+    }
+
+    .iphoneButtons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* WATCH */
+    .watchSection {
+        height: auto;
+        min-height: 90vw;
+        background-size: 200vw;
+        padding: 40px 20px 60px;
+    }
+
+    .watchTitle {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .watchText {
+        font-size: 18px;
+    }
+
+    .watchButtons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .learnBtn, .buyBtn {
+        font-size: 16px;
+        padding: 12px 26px;
+    }
+
+    /* CARD GRID — single column on mobile */
+    .cardGrid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .smallCard {
+        height: 420px;
+        padding-top: 40px;
+    }
+
+    .smallCard h2 {
+        font-size: 26px;
+    }
+
+    .smallCard p {
+        font-size: 16px;
+        max-width: 90%;
+    }
+
+    .blueBtn, .outlineBtn {
+        font-size: 15px;
+        padding: 10px 20px;
+    }
+
+    /* ENTERTAINMENT */
+    .entertainmentSection h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .bigSwiper .swiper-slide {
+        width: 88%;
+    }
+
+    .bigSlideInner img {
+        height: 220px;
+    }
+
+    .slideCaption {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 14px 16px;
+    }
+
+    .smallSwiper .swiper-slide {
+        height: 150px;
+    }
+
+    /* MEGA MENU */
+    .megaMenu {
+        padding: 30px 24px;
+        gap: 30px;
+        flex-direction: column;
+    }
+
+    .menuColumn p {
+        font-size: 22px;
+    }
+}
+
